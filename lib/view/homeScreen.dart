@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:my_new_project/view/spine_casting_screen.dart';
 
 import '../utils/app_colors.dart';
 import 'grid_casting_screen.dart';
@@ -62,10 +63,10 @@ class _HomeScreenState extends State<HomeScreen> {
         onNavigate: changePage,
       ),
 
-      const ModulePlaceholder(
-        title: 'Spine Casting',
-        subtitle: 'Production batches and grid readings',
-        icon: Icons.grid_view_rounded,
+      SpineCastingScreen(
+        userName: widget.userName,
+        userRole: widget.userRole,
+        onNavigate: changePage,
       ),
       // const ModulePlaceholder(
       //   title: 'Tasks',
