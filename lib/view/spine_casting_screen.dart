@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../utils/app_colors.dart';
+import 'add_spine_production_screen.dart';
 
 class SpineCastingScreen extends StatefulWidget {
   final String userName;
@@ -154,8 +155,7 @@ class _SpineCastingScreenState
                     Container(
                       decoration: BoxDecoration(
                         gradient: primaryGradient,
-                        borderRadius:
-                        BorderRadius.circular(10),
+                        borderRadius: BorderRadius.circular(10),
                       ),
                       child: IconButton(
                         onPressed: _addProduction,
@@ -655,8 +655,19 @@ class _SpineCastingScreenState
 
   // ACTION HANDLERS
 
-  void _addProduction() {
-    _showMessage('Add Spine Production screen coming soon');
+  void _addProduction() async {
+    final result = await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const AddSpineProductionScreen(),
+      ),
+    );
+
+    if (result != null) {
+      debugPrint('Spine Production Data: $result');
+
+      // Refresh Spine production list here.
+    }
   }
 
   void _enterReading() {

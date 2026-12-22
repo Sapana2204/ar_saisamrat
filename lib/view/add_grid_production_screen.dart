@@ -81,8 +81,7 @@ class _AddGridProductionScreenState
     super.dispose();
   }
 
-  String get department =>
-      castingType == 'Grid' ? 'Grid Casting' : 'Spine Casting';
+  String get department => 'Grid Casting';
 
   String formatDate(DateTime date) {
     return '${date.day.toString().padLeft(2, '0')}-'

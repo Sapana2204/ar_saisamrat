@@ -5,19 +5,19 @@ import 'package:google_fonts/google_fonts.dart';
 import '../utils/app_colors.dart';
 import '../utils/widgets/common_app_bar.dart';
 
-class AddGridProductionScreen extends StatefulWidget {
-  const AddGridProductionScreen({super.key});
+class AddSpineProductionScreen extends StatefulWidget {
+  const AddSpineProductionScreen({super.key});
 
   @override
-  State<AddGridProductionScreen> createState() =>
-      _AddGridProductionScreenState();
+  State<AddSpineProductionScreen> createState() =>
+      _AddSpineProductionScreenState();
 }
 
-class _AddGridProductionScreenState
-    extends State<AddGridProductionScreen> {
+class _AddSpineProductionScreenState
+    extends State<AddSpineProductionScreen> {
   final _formKey = GlobalKey<FormState>();
 
-  String castingType = 'Grid';
+  String castingType = 'Spine';
   String? machine;
   String? part;
   String? shift;
@@ -37,17 +37,15 @@ class _AddGridProductionScreenState
   TextEditingController();
 
   final List<String> machines = [
-    'WRTZ-1',
-    'WRTZ-2',
-    'WRTZ-3',
     'SPINE-1',
     'SPINE-2',
+    'SPINE-3',
   ];
 
   final List<String> parts = [
-    'Positive Grid',
-    'Negative Grid',
     'Spine',
+    'Positive Spine',
+    'Negative Spine',
   ];
 
   final List<String> shifts = [
@@ -81,8 +79,7 @@ class _AddGridProductionScreenState
     super.dispose();
   }
 
-  String get department =>
-      castingType == 'Grid' ? 'Grid Casting' : 'Spine Casting';
+  String get department => 'Spine Casting';
 
   String formatDate(DateTime date) {
     return '${date.day.toString().padLeft(2, '0')}-'
@@ -186,8 +183,8 @@ class _AddGridProductionScreenState
     }
 
     final productionData = {
-      'castingType': castingType,
-      'department': department,
+      'castingType': 'Spine',
+      'department': 'Spine Casting',
       'machine': machine,
       'part': part,
       'productionDate': formatDate(productionDate),
@@ -199,6 +196,8 @@ class _AddGridProductionScreenState
       'targetQuantity': int.parse(targetController.text.trim()),
       'remarks': remarksController.text.trim(),
     };
+
+    Navigator.pop(context, productionData);
 
     // RETURN DATA TO PREVIOUS SCREEN
     Navigator.pop(context, productionData);
@@ -213,7 +212,7 @@ class _AddGridProductionScreenState
       resizeToAvoidBottomInset: true,
 
       appBar: CommonAppBar(
-        title: 'Create Grid Production',
+        title: 'Create Spine',
         showBackButton: true,
         onBackPressed: () => Navigator.pop(context),
       ),
@@ -462,12 +461,34 @@ class _AddGridProductionScreenState
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _fieldLabel('Casting Type'),
-        Row(
-          children: [
-            _typeButton('Grid'),
-            const SizedBox(width: 9),
-            _typeButton('Spine'),
-          ],
+        Container(
+          height: 42,
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 13),
+          alignment: Alignment.centerLeft,
+          decoration: BoxDecoration(
+            color: lightPrimary.withOpacity(0.25),
+            border: Border.all(color: primary),
+            borderRadius: BorderRadius.circular(9),
+          ),
+          child: Row(
+            children: [
+              Icon(
+                Icons.check_circle,
+                color: darkPrimary,
+                size: 17,
+              ),
+              const SizedBox(width: 9),
+              Text(
+                'Spine',
+                style: GoogleFonts.poppins(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  color: textPrimary,
+                ),
+              ),
+            ],
+          ),
         ),
       ],
     );
